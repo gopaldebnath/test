@@ -1,442 +1,425 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1F4E79">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Save Address</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <title>Smart Sales Pro</title>
-    
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="manifest" href="/manifest.json" />
-    
-    <style>
+    :root {
+      --bg: #f5f0e8;
+      --card: #fffdf8;
+      --ink: #1a1612;
+      --muted: #7a6f63;
+      --accent: #c84b2f;
+      --accent-light: #f5e6e2;
+      --border: #e0d8cc;
+      --success: #2d6a4f;
+      --success-bg: #d8f3dc;
+      --radius: 4px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-image:
+        radial-gradient(circle at 15% 85%, rgba(200,75,47,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(26,22,18,0.04) 0%, transparent 50%);
+    }
 
-        body {
-            min-height: 100vh;
-            min-height: 100dvh;
-            background: linear-gradient(160deg, #0d5c30 0%, #1a6b3c 40%, #2d9b5a 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 24px 20px;
-            overflow-x: hidden;
-            overscroll-behavior-y: contain;
-            overscroll-behavior-x: contain; 
-        }
+    .wrapper {
+      width: 100%;
+      max-width: 560px;
+    }
 
+    .header {
+      margin-bottom: 2rem;
+    }
 
-        /** {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }*/
+    .header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
 
-        /*html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            position: fixed;
-            overflow: hidden;
-        }*/
+    .header p {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-        /*body {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            margin: 0;
-            padding: 0;
-            
-        
-            padding-top: max(0px, env(safe-area-inset-top));
-            padding-left: max(0px, env(safe-area-inset-left));
-            padding-right: max(0px, env(safe-area-inset-right));
-            padding-bottom: max(0px, env(safe-area-inset-bottom));
-            
-            background: linear-gradient(160deg, #0d5c30 0%, #1a6b3c 40%, #2d9b5a 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            overscroll-behavior-y: contain;
-            -webkit-overflow-scrolling: touch;
-        }*/
+    .header .line {
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-bottom: 1rem;
+      border-radius: 2px;
+    }
 
-        /* ===== DECORATIVE BACKGROUND CIRCLES ===== */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -80px;
-            right: -80px;
-            width: 260px;
-            height: 260px;
-            background: rgba(255,255,255,0.06);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+    }
 
-        body::after {
-            content: '';
-            position: fixed;
-            bottom: -60px;
-            left: -60px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
 
-        /* ===== TOP LOGO AREA ===== */
-        .logo-area {
-            text-align: center;
-            margin-bottom: 32px;
-            color: white;
-            position: relative;
-            z-index: 1;
-        }
+    .field {
+      margin-bottom: 1.2rem;
+    }
 
-        .logo-icon-wrap {
-            width: 80px;
-            height: 80px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-            backdrop-filter: blur(6px);
-        }
+    .field.full { grid-column: 1 / -1; }
 
-        .logo-icon-wrap i {
-            font-size: 38px;
-            color: white;
-        }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
 
-        .logo-area h1 {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            margin-bottom: 6px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        }
+    label .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
 
-        .logo-area p {
-            font-size: 13px;
-            opacity: 0.82;
-            font-weight: 400;
-            letter-spacing: 0.2px;
-        }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
 
-        /* ===== LOGIN CARD ===== */
-        .login-card {
-            background: white;
-            border-radius: 24px;
-            padding: 32px 24px 28px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-            position: relative;
-            z-index: 1;
-        }
+    input::placeholder { color: #b0a898; }
 
-        .card-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #1a1a2e;
-            margin-bottom: 4px;
-        }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,75,47,0.1);
+      background: #fff;
+    }
 
-        .card-subtitle {
-            font-size: 13px;
-            color: #7a8090;
-            margin-bottom: 26px;
-        }
+    input.error { border-color: var(--accent); }
 
-        /* ===== FORM GROUPS ===== */
-        .form-group {
-            margin-bottom: 18px;
-        }
+    .error-msg {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 0.3rem;
+      display: none;
+    }
 
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #444;
-            margin-bottom: 7px;
-        }
+    .field.has-error .error-msg { display: block; }
+    .field.has-error input { border-color: var(--accent); }
 
-        .input-wrap {
-            position: relative;
-        }
+    .divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 0.5rem 0 1.4rem;
+    }
 
-        .input-wrap i.icon-left {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #1a6b3c;
-            font-size: 16px;
-            pointer-events: none;
-        }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
 
-        .input-wrap input {
-            width: 100%;
-            padding: 14px 44px 14px 44px;
-            border: 1.5px solid #e0e4ea;
-            border-radius: 12px;
-            font-size: 15px;
-            color: #222;
-            background: #f8faf8;
-            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-            -webkit-appearance: none;
-        }
+    .btn {
+      width: 100%;
+      padding: 0.8rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      letter-spacing: 0.02em;
+      margin-top: 0.5rem;
+    }
 
-        .input-wrap input:focus {
-            outline: none;
-            border-color: #1a6b3c;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(26,107,60,0.12);
-        }
+    .btn:hover { background: #b03d22; box-shadow: 0 4px 12px rgba(200,75,47,0.25); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { background: #c8a9a1; cursor: not-allowed; transform: none; box-shadow: none; }
 
-        .input-wrap input::placeholder {
-            color: #bbb;
-            font-size: 14px;
-        }
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
 
-        /* Password toggle eye icon */
-        .pwd-toggle {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #aaa;
-            font-size: 16px;
-            cursor: pointer;
-            padding: 4px;
-            transition: color 0.2s;
-        }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-        .pwd-toggle:hover { color: #1a6b3c; }
+    .toast {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
-        /* ===== ERROR LABEL ===== */
-        .error-box {
-            background: #fff5f5;
-            border: 1px solid #fcc;
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            color: #cc2a2a;
-            font-weight: 500;
-        }
+    .toast.success {
+      display: flex;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b7e4c7;
+    }
 
-        .error-box.visible { display: flex; }
-        .error-box i { font-size: 15px; flex-shrink: 0; }
+    .toast.error-toast {
+      display: flex;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #f0c4bc;
+    }
 
-        /* ASP label error (hidden span re-styled) */
-        #lbl_error:not(:empty) {
-            display: block;
-        }
+    .toast svg { flex-shrink: 0; }
 
-        /* ===== LOGIN BUTTON ===== */
-        .login-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #1a6b3c 0%, #2d9b5a 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            letter-spacing: 0.3px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-decoration: none;
-            transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
-            box-shadow: 0 6px 20px rgba(26,107,60,0.35);
-            margin-top: 6px;
-        }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6f63' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.2rem;
+      cursor: pointer;
+    }
 
-        .login-btn:active {
-            transform: scale(0.98);
-            opacity: 0.92;
-        }
-
-        .login-btn i { font-size: 16px; }
-
-        /* ===== FOOTER ICONS ===== */
-        .footer-icons {
-            display: flex;
-            justify-content: center;
-            gap: 22px;
-            margin-top: 26px;
-            opacity: 0.35;
-        }
-
-        .footer-icons i {
-            font-size: 20px;
-            color: #1a6b3c;
-        }
-
-        /* ===== APP VERSION ===== */
-        .app-version {
-            text-align: center;
-            color: rgba(255,255,255,0.5);
-            font-size: 11px;
-            margin-top: 20px;
-            letter-spacing: 0.5px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ===== LANDSCAPE ADJUSTMENT ===== */
-        @media (max-height: 600px) and (orientation: landscape) {
-            body { 
-                padding-top: max(0px, env(safe-area-inset-top));
-                padding-left: max(0px, env(safe-area-inset-left));
-                padding-right: max(0px, env(safe-area-inset-right));
-                padding-bottom: max(0px, env(safe-area-inset-bottom));
-            }
-            .logo-area { margin-bottom: 12px; }
-            .logo-icon-wrap { width: 50px; height: 50px; border-radius: 15px; margin-bottom: 8px; }
-            .logo-icon-wrap i { font-size: 22px; }
-            .logo-area h1 { font-size: 18px; }
-            .login-card { padding: 18px 20px 16px; max-width: 350px; }
-            .form-group { margin-bottom: 10px; }
-        }
-    </style>
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+      .card { padding: 1.4rem; }
+      .header h1 { font-size: 1.8rem; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ===== LOGO AREA ===== -->
-    <div class="logo-area">
-        <div class="logo-icon-wrap">
-            <i class="fas fa-seedling"></i>
+<div class="wrapper">
+  <div class="header">
+    <span class="line"></span>
+    <h1>Save Your Address</h1>
+    <p>Fill in the details below and we'll store them securely.</p>
+  </div>
+
+  <div class="card">
+    <div id="toast" class="toast"></div>
+
+    <form id="addressForm" novalidate>
+
+      <p class="section-label">Personal Info</p>
+
+      <div class="form-row">
+        <div class="field full" id="field-full_name">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="full_name" placeholder="e.g. Gopal Das" autocomplete="name"/>
+          <div class="error-msg">Full name is required.</div>
         </div>
-        <h1>সরল</h1>
-        <p>এখন ব্যবসা চলবে নিশ্চিন্তে</p>
-    </div>
 
-    <!-- ===== LOGIN CARD ===== -->
-    <div class="login-card">
-        <div class="card-title">Welcome back</div>
-        <div class="card-subtitle">Sign in to continue to your account</div>
-
-        <form method="post" action="./fpc_01_login_mobile.aspx" id="ctl00">
-<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="RMDx1an2M3Tybu39EyQqFDrsx11l1JJMq0J0Y7CPgE1rrRJOwOKNq2QZ2AulUPYmi3Ps392jYMdJIhZInWQrVbYBlbQ=" />
-
-<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9BB3B293" />
-
-            
-            <div class="error-box" id="errorBox">
-                <i class="fas fa-exclamation-circle"></i>
-                <span id="lbl_error"></span>
-            </div>
-
-            
-            <div class="form-group">
-                <label for="txt_username">User ID</label>
-                <div class="input-wrap">
-                    <i class="fas fa-user icon-left"></i>
-                    <input name="txt_username" type="text" id="txt_username" placeholder="Enter your User ID" required="true" autocomplete="username" />
-                </div>
-            </div>
-
-            
-            <div class="form-group">
-                <label for="txt_password">Password</label>
-                <div class="input-wrap">
-                    <i class="fas fa-lock icon-left"></i>
-                    <input name="txt_password" type="password" id="txt_password" placeholder="Enter your password" required="true" autocomplete="current-password" />
-                    <i class="fas fa-eye pwd-toggle" id="pwdToggle" title="Show/Hide password"></i>
-                </div>
-            </div>
-
-            
-            <a id="LinkButton1" class="login-btn" href="javascript:__doPostBack(&#39;LinkButton1&#39;,&#39;&#39;)">
-                <i class="fas fa-sign-in-alt"></i> Sign In
-            </a>
-
-        </form>
-
-        
-        <div class="footer-icons">
-            <i class="fas fa-landmark"></i>
-            <i class="fas fa-network-wired"></i>
-            <i class="fas fa-users"></i>
-            <i class="fas fa-leaf"></i>
+        <div class="field full" id="field-phone">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 9876543210" maxlength="10" autocomplete="tel"/>
+          <div class="error-msg">Enter a valid 10-digit phone number.</div>
         </div>
-    </div>
+      </div>
 
-    <div class="app-version">v1.0 &nbsp;&bull;&nbsp; Registered Product</div>
+      <hr class="divider"/>
+      <p class="section-label">Address Details</p>
 
-    <script>
-        // ===== SHOW ERROR BOX IF LABEL HAS TEXT =====
-        (function () {
-            var lbl = document.getElementById('lbl_error');
-            var box = document.getElementById('errorBox');
-            if (lbl && lbl.innerText.trim() !== '') {
-                box.classList.add('visible');
-            }
-        })();
+      <div class="field" id="field-address_line1">
+        <label>Address Line 1 <span class="req">*</span></label>
+        <input type="text" id="address_line1" placeholder="House No., Street, Locality" autocomplete="address-line1"/>
+        <div class="error-msg">Address Line 1 is required.</div>
+      </div>
 
-        // ===== PASSWORD SHOW / HIDE TOGGLE =====
-        var pwdToggle = document.getElementById('pwdToggle');
-        var pwdInput  = document.getElementById('txt_password');
+      <div class="field" id="field-address_line2">
+        <label>Address Line 2</label>
+        <input type="text" id="address_line2" placeholder="Landmark, Area (optional)" autocomplete="address-line2"/>
+      </div>
 
-        pwdToggle.addEventListener('click', function () {
-            if (pwdInput.type === 'password') {
-                pwdInput.type = 'text';
-                pwdToggle.classList.replace('fa-eye', 'fa-eye-slash');
-                pwdToggle.style.color = '#1a6b3c';
-            } else {
-                pwdInput.type = 'password';
-                pwdToggle.classList.replace('fa-eye-slash', 'fa-eye');
-                pwdToggle.style.color = '#aaa';
-            }
-        });
+      <div class="form-row">
+        <div class="field" id="field-city">
+          <label>City <span class="req">*</span></label>
+          <input type="text" id="city" placeholder="e.g. Agartala" autocomplete="address-level2"/>
+          <div class="error-msg">City is required.</div>
+        </div>
 
-        // ===== PREVENT DOUBLE TAP ZOOM ===== 
-        var lastTouchEnd = 0;
-        document.addEventListener('touchend', function(event) {
-            var now = new Date().getTime();
-            if (now - lastTouchEnd <= 300) {
-                event.preventDefault();
-            }
-            lastTouchEnd = now;
-        }, false);
-    </script>
+        <div class="field" id="field-state">
+          <label>State <span class="req">*</span></label>
+          <select id="state">
+            <option value="">— Select State —</option>
+            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+            <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+            <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+            <option>Himachal Pradesh</option><option>Jharkhand</option>
+            <option>Karnataka</option><option>Kerala</option>
+            <option>Madhya Pradesh</option><option>Maharashtra</option>
+            <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+            <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+            <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+            <option>Telangana</option><option selected>Tripura</option>
+            <option>Uttar Pradesh</option><option>Uttarakhand</option>
+            <option>West Bengal</option>
+            <option>Andaman and Nicobar Islands</option>
+            <option>Chandigarh</option><option>Delhi</option>
+            <option>Jammu and Kashmir</option><option>Ladakh</option>
+            <option>Lakshadweep</option><option>Puducherry</option>
+          </select>
+          <div class="error-msg">Please select a state.</div>
+        </div>
+
+        <div class="field" id="field-pincode">
+          <label>PIN Code <span class="req">*</span></label>
+          <input type="text" id="pincode" placeholder="e.g. 799001" maxlength="6" autocomplete="postal-code"/>
+          <div class="error-msg">Enter a valid 6-digit PIN code.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">
+        <div class="spinner" id="spinner"></div>
+        <span id="btnText">Save Address</span>
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  // ─── Supabase Config ───────────────────────────────────────────────
+  const SUPABASE_URL = "https://aaqqkaiwanmgguabeujr.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcXFrYWl3YW5tZ2d1YWJldWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2Mjc1OTYsImV4cCI6MjA4NjIwMzU5Nn0.ydoqHbVpe_xi_PFNK2OTsq0NmXlFs4J4gz6cHBy_aEA";
+  // ──────────────────────────────────────────────────────────────────
+
+  const form = document.getElementById("addressForm");
+  const btn  = document.getElementById("submitBtn");
+  const spinner = document.getElementById("spinner");
+  const btnText = document.getElementById("btnText");
+  const toast = document.getElementById("toast");
+
+  function showToast(type, message) {
+    const icon = type === "success"
+      ? `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+      : `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+    toast.className = "toast " + (type === "success" ? "success" : "error-toast");
+    toast.innerHTML = icon + message;
+    toast.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function setLoading(on) {
+    btn.disabled = on;
+    spinner.style.display = on ? "block" : "none";
+    btnText.textContent = on ? "Saving…" : "Save Address";
+  }
+
+  function validate() {
+    let valid = true;
+    const rules = [
+      { id: "full_name",     test: v => v.trim().length > 0 },
+      { id: "phone",         test: v => v === "" || /^\d{10}$/.test(v) },
+      { id: "address_line1", test: v => v.trim().length > 0 },
+      { id: "city",          test: v => v.trim().length > 0 },
+      { id: "state",         test: v => v !== "" },
+      { id: "pincode",       test: v => /^\d{6}$/.test(v) },
+    ];
+
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      const field = document.getElementById("field-" + r.id);
+      const ok = r.test(el.value.trim());
+      field.classList.toggle("has-error", !ok);
+      if (!ok) valid = false;
+    });
+
+    return valid;
+  }
+
+  // Clear error on input
+  ["full_name","phone","address_line1","city","state","pincode"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      document.getElementById("field-" + id).classList.remove("has-error");
+    });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    toast.className = "toast"; // hide
+
+    if (!validate()) return;
+
+    const payload = {
+      full_name:     document.getElementById("full_name").value.trim(),
+      phone:         document.getElementById("phone").value.trim() || null,
+      address_line1: document.getElementById("address_line1").value.trim(),
+      address_line2: document.getElementById("address_line2").value.trim() || null,
+      city:          document.getElementById("city").value.trim(),
+      state:         document.getElementById("state").value,
+      pincode:       document.getElementById("pincode").value.trim(),
+    };
+
+    setLoading(true);
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/addresses`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || "Submission failed.");
+      }
+
+      showToast("success", "Address saved successfully!");
+      form.reset();
+      document.getElementById("state").value = "";
+
+    } catch (err) {
+      showToast("error", "Error: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
+
 </body>
 </html>
