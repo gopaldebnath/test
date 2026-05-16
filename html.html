@@ -1,0 +1,442 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1F4E79">
+
+    <title>Smart Sales Pro</title>
+    
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="manifest" href="/manifest.json" />
+    
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(160deg, #0d5c30 0%, #1a6b3c 40%, #2d9b5a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 20px;
+            overflow-x: hidden;
+            overscroll-behavior-y: contain;
+            overscroll-behavior-x: contain; 
+        }
+
+
+        /** {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }*/
+
+        /*html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            overflow: hidden;
+        }*/
+
+        /*body {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            
+        
+            padding-top: max(0px, env(safe-area-inset-top));
+            padding-left: max(0px, env(safe-area-inset-left));
+            padding-right: max(0px, env(safe-area-inset-right));
+            padding-bottom: max(0px, env(safe-area-inset-bottom));
+            
+            background: linear-gradient(160deg, #0d5c30 0%, #1a6b3c 40%, #2d9b5a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            overscroll-behavior-y: contain;
+            -webkit-overflow-scrolling: touch;
+        }*/
+
+        /* ===== DECORATIVE BACKGROUND CIRCLES ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -60px;
+            left: -60px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== TOP LOGO AREA ===== */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 32px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon-wrap {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            backdrop-filter: blur(6px);
+        }
+
+        .logo-icon-wrap i {
+            font-size: 38px;
+            color: white;
+        }
+
+        .logo-area h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .logo-area p {
+            font-size: 13px;
+            opacity: 0.82;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        /* ===== LOGIN CARD ===== */
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px 28px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #7a8090;
+            margin-bottom: 26px;
+        }
+
+        /* ===== FORM GROUPS ===== */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i.icon-left {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1a6b3c;
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: 14px 44px 14px 44px;
+            border: 1.5px solid #e0e4ea;
+            border-radius: 12px;
+            font-size: 15px;
+            color: #222;
+            background: #f8faf8;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .input-wrap input:focus {
+            outline: none;
+            border-color: #1a6b3c;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,107,60,0.12);
+        }
+
+        .input-wrap input::placeholder {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Password toggle eye icon */
+        .pwd-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+        }
+
+        .pwd-toggle:hover { color: #1a6b3c; }
+
+        /* ===== ERROR LABEL ===== */
+        .error-box {
+            background: #fff5f5;
+            border: 1px solid #fcc;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #cc2a2a;
+            font-weight: 500;
+        }
+
+        .error-box.visible { display: flex; }
+        .error-box i { font-size: 15px; flex-shrink: 0; }
+
+        /* ASP label error (hidden span re-styled) */
+        #lbl_error:not(:empty) {
+            display: block;
+        }
+
+        /* ===== LOGIN BUTTON ===== */
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a6b3c 0%, #2d9b5a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(26,107,60,0.35);
+            margin-top: 6px;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+            opacity: 0.92;
+        }
+
+        .login-btn i { font-size: 16px; }
+
+        /* ===== FOOTER ICONS ===== */
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 26px;
+            opacity: 0.35;
+        }
+
+        .footer-icons i {
+            font-size: 20px;
+            color: #1a6b3c;
+        }
+
+        /* ===== APP VERSION ===== */
+        .app-version {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== LANDSCAPE ADJUSTMENT ===== */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body { 
+                padding-top: max(0px, env(safe-area-inset-top));
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+                padding-bottom: max(0px, env(safe-area-inset-bottom));
+            }
+            .logo-area { margin-bottom: 12px; }
+            .logo-icon-wrap { width: 50px; height: 50px; border-radius: 15px; margin-bottom: 8px; }
+            .logo-icon-wrap i { font-size: 22px; }
+            .logo-area h1 { font-size: 18px; }
+            .login-card { padding: 18px 20px 16px; max-width: 350px; }
+            .form-group { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOGO AREA ===== -->
+    <div class="logo-area">
+        <div class="logo-icon-wrap">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <h1>সরল</h1>
+        <p>এখন ব্যবসা চলবে নিশ্চিন্তে</p>
+    </div>
+
+    <!-- ===== LOGIN CARD ===== -->
+    <div class="login-card">
+        <div class="card-title">Welcome back</div>
+        <div class="card-subtitle">Sign in to continue to your account</div>
+
+        <form method="post" action="./fpc_01_login_mobile.aspx" id="ctl00">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="RMDx1an2M3Tybu39EyQqFDrsx11l1JJMq0J0Y7CPgE1rrRJOwOKNq2QZ2AulUPYmi3Ps392jYMdJIhZInWQrVbYBlbQ=" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9BB3B293" />
+
+            
+            <div class="error-box" id="errorBox">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="lbl_error"></span>
+            </div>
+
+            
+            <div class="form-group">
+                <label for="txt_username">User ID</label>
+                <div class="input-wrap">
+                    <i class="fas fa-user icon-left"></i>
+                    <input name="txt_username" type="text" id="txt_username" placeholder="Enter your User ID" required="true" autocomplete="username" />
+                </div>
+            </div>
+
+            
+            <div class="form-group">
+                <label for="txt_password">Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock icon-left"></i>
+                    <input name="txt_password" type="password" id="txt_password" placeholder="Enter your password" required="true" autocomplete="current-password" />
+                    <i class="fas fa-eye pwd-toggle" id="pwdToggle" title="Show/Hide password"></i>
+                </div>
+            </div>
+
+            
+            <a id="LinkButton1" class="login-btn" href="javascript:__doPostBack(&#39;LinkButton1&#39;,&#39;&#39;)">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </a>
+
+        </form>
+
+        
+        <div class="footer-icons">
+            <i class="fas fa-landmark"></i>
+            <i class="fas fa-network-wired"></i>
+            <i class="fas fa-users"></i>
+            <i class="fas fa-leaf"></i>
+        </div>
+    </div>
+
+    <div class="app-version">v1.0 &nbsp;&bull;&nbsp; Registered Product</div>
+
+    <script>
+        // ===== SHOW ERROR BOX IF LABEL HAS TEXT =====
+        (function () {
+            var lbl = document.getElementById('lbl_error');
+            var box = document.getElementById('errorBox');
+            if (lbl && lbl.innerText.trim() !== '') {
+                box.classList.add('visible');
+            }
+        })();
+
+        // ===== PASSWORD SHOW / HIDE TOGGLE =====
+        var pwdToggle = document.getElementById('pwdToggle');
+        var pwdInput  = document.getElementById('txt_password');
+
+        pwdToggle.addEventListener('click', function () {
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                pwdToggle.classList.replace('fa-eye', 'fa-eye-slash');
+                pwdToggle.style.color = '#1a6b3c';
+            } else {
+                pwdInput.type = 'password';
+                pwdToggle.classList.replace('fa-eye-slash', 'fa-eye');
+                pwdToggle.style.color = '#aaa';
+            }
+        });
+
+        // ===== PREVENT DOUBLE TAP ZOOM ===== 
+        var lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            var now = new Date().getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
